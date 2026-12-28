@@ -7,7 +7,9 @@ Can we predict whether an online shopper will buy something, just from how they 
 
 ## About this project
 
-I built this project for a university Machine Learning course (Year 3), including the data analysis, the modelling and evaluation, the research experiment and the Streamlit app.
+I built this project for a university Machine Learning course (Year 3), including the data analysis, the modelling and evaluation, and the Streamlit app.
+
+I did the [research experiment](#research-question-does-the-model-hold-up-over-time) separately from the course project, because I am personally interested in the research. The original course version is in [online-shoppers-purchase-prediction](https://github.com/SELENA1405/online-shoppers-purchase-prediction).
 
 **Author:** San Ja Nar
 
