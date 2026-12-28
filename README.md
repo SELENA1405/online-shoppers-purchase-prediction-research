@@ -128,7 +128,7 @@ The app is a multi-page companion to the notebook, with the same models and resu
 ### Locally
 ```bash
 git clone <repo-url>
-cd online-shoppers-purchase-prediction
+cd online-shoppers-purchase-prediction-research
 python -m venv .venv
 source .venv/bin/activate          # Windows (PowerShell): .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
