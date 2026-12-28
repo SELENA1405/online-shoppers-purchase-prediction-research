@@ -94,4 +94,4 @@ st.caption("Try lowering the exit rate or increasing time on product pages, or s
            "to see how the prediction changes.")
 
 footer()
-next_page("limits", "Limitations & Ethics")
+next_page("research", "Research")

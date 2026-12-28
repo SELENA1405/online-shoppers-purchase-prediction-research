@@ -69,7 +69,7 @@ st.markdown("""
   intention using multilayer perceptron and LSTM recurrent neural networks. *Neural Computing and Applications*, 31,
   6893–6908. https://doi.org/10.1007/s00521-018-3523-0
 """)
-st.caption("Full analysis: `notebooks/02_full_analysis.ipynb`. AI use: _TODO, add the group's AI-use acknowledgement._")
+st.caption("Full analysis: `notebooks/02_full_analysis.ipynb`. Developed with AI assistance (Claude by Anthropic).")
 
 footer()
 next_page("home", "Back to Home")

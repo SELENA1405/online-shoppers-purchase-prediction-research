@@ -30,6 +30,7 @@ pages = [
     st.Page("app_pages/evaluation.py", title="Model Evaluation", url_path="evaluation"),
     st.Page("app_pages/drivers.py", title="Drivers & Interpretation", url_path="drivers"),
     st.Page("app_pages/predict.py", title="Try a Prediction", url_path="predict"),
+    st.Page("app_pages/research.py", title="Research", url_path="research"),
     st.Page("app_pages/limitations.py", title="Limitations & Ethics", url_path="limitations"),
 ]
 st.navigation(pages).run()

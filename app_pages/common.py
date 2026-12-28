@@ -49,6 +49,7 @@ PAGES = {  # file paths used by st.page_link
     "evaluation": "app_pages/evaluation.py",
     "drivers": "app_pages/drivers.py",
     "predict": "app_pages/predict.py",
+    "research": "app_pages/research.py",
     "limits": "app_pages/limitations.py",
 }
 

@@ -1,13 +1,15 @@
 # Predicting Online Purchases from Browsing Sessions
 
-Can we predict whether an online shopper will buy something, just from how they browse the website? This project answers that with **logistic regression** and a **random forest** on 12,330 real e-commerce sessions. It also shows why a feature that predicts "too well" had to be left out (**target leakage**).
+Can we predict whether an online shopper will buy something, just from how they browse the website? This project answers that with **logistic regression** and a **random forest** on 12,330 real e-commerce sessions. It also shows why a feature that predicts "too well" had to be left out (**target leakage**), and studies a research question: **does a model trained on earlier months still work on later months?**
 
-**Deliverables:** an end-to-end analysis notebook and a multi-page **Streamlit** app.
+**Deliverables:** an end-to-end analysis notebook, a reproducible research experiment and a multi-page **Streamlit** app.
 **Tools:** Python · pandas · scikit-learn · matplotlib / seaborn · Altair · Streamlit
 
 ## About this project
 
-This was a group project for a university Machine Learning course (Year 3). My main contributions were the data analysis, the modelling and evaluation, and the Streamlit app.
+I built this project for a university Machine Learning course (Year 3), including the data analysis, the modelling and evaluation, the research experiment and the Streamlit app.
+
+**Author:** San Ja Nar
 
 Developed with AI assistance (Claude by Anthropic).
 
@@ -25,6 +27,37 @@ Test set: 2,466 unseen sessions, 382 of them buyers. All models were trained **w
 - **Accuracy is misleading.** The baseline is the "most accurate" model but finds zero buyers, because only 15.5% of sessions end in a purchase.
 - **Top signals:** exit rate, time on product pages and number of product pages, plus seasonality (November converts best).
 - **Leakage check:** `PageValues` alone separates buyers almost perfectly. 81% of buyers have a value above 0, vs 11% of non-buyers. It reflects pages on the way to checkout, so it was analysed but excluded from training.
+
+## Research question: does the model hold up over time?
+
+**How well does a purchase prediction model trained on earlier months work on later months?** A shop would train on past sessions and predict future ones, but a random split mixes all months and may look too good.
+
+**Method:** train on February–October (7,605 sessions) and test on November–December (4,725), then compare with random splits of the same data and sizes, repeated with 10 seeds. Settings and cut-offs are chosen with cross-validation on the training data only, without `PageValues`.
+
+| Model | ROC-AUC, random splits | ROC-AUC, time split | Change |
+|---|---|---|---|
+| Majority baseline | 0.500 | 0.500 | 0.000 |
+| Logistic regression | 0.756 | **0.717** | −0.039 |
+| Random forest | **0.778** | 0.693 | −0.085 |
+
+**Result:** the models still beat guessing on later months, but random splits were too optimistic.
+
+- The random forest loses the most, and its lead over logistic regression disappears.
+- November and December are not simply harder: models from the random splits still reach 0.760 (random forest) and 0.748 (logistic regression) on those months.
+- Part of the drop comes from the `Month` feature, because November and December never appear in the training data. Without `Month`, the drop is smaller (0.054 and 0.023) but still there.
+
+**Limitations:** this is one shop, one year and one time split. The later months are also the holiday season, so "later" and "holiday" cannot be separated.
+
+These scores differ slightly from the key results above, which use an 80/20 split and untuned models.
+
+**Reproduce it** (after the setup in [How to run](#how-to-run)):
+
+```bash
+python -m src.time_split_experiment           # full run, about 10 minutes on a 10-core laptop
+python -m src.time_split_experiment --check   # about 1 minute: reruns one seed and compares it with the saved results
+```
+
+The full run writes `reports/results/time_split_runs.csv` and `time_split_meta.json`. The app's **Research** page only reads these files.
 
 ## Data
 
@@ -56,7 +89,7 @@ The main notebook is `notebooks/02_full_analysis.ipynb`.
 
 ## Streamlit app
 
-The app is a multi-page companion to the notebook, with the same models and results. Its pages are:
+The app is a multi-page companion to the notebook, with the same models and results, plus the research experiment. Its pages are:
 
 - **Home:** short answer, key numbers and findings
 - **Dataset**
@@ -66,6 +99,7 @@ The app is a multi-page companion to the notebook, with the same models and resu
 - **Model Evaluation**
 - **Drivers & Interpretation**
 - **Try a Prediction:** enter a session and get both models' predictions
+- **Research:** time split vs random splits, from saved results
 - **Limitations & Ethics**
 
 ## Project layout
@@ -78,8 +112,10 @@ The app is a multi-page companion to the notebook, with the same models and resu
 │   ├── 01_starter_analysis.ipynb           # early starter notebook
 │   └── 02_full_analysis.ipynb              # main analysis notebook
 ├── reports/figures/                        # exported plots (recreated by the notebook)
+├── reports/results/                        # saved results of the research experiment
 ├── src/
-│   └── shoppers.py                         # helper functions + early model comparison script
+│   ├── shoppers.py                         # helper functions + early model comparison script
+│   └── time_split_experiment.py            # research experiment: time split vs random splits
 ├── streamlit_app.py                        # Streamlit entry point (page navigation)
 ├── app_pages/                              # one file per app page + common.py (data, models, charts)
 ├── .streamlit/config.toml                  # app theme
@@ -109,4 +145,4 @@ Use **scikit-learn 1.9 or newer**; the results above were produced with scikit-l
 
 With version 1.8 or older, the random forest ranks sessions equally well (ROC-AUC ≈ 0.76). However, it gives lower probabilities, so at the 0.5 cut-off it finds far fewer buyers (recall ≈ 0.35 instead of 0.54). The notebook's setup cell and the app both warn if the installed version is too old.
 
-All randomness is fixed with `random_state=42`. Tested with Python 3.13, pandas 3.1, scikit-learn 1.9.1, and Streamlit 1.51 and 1.67.
+All randomness is fixed: `random_state=42` in the main analysis and seeds 0–9 in the research experiment. Tested with Python 3.13, pandas 3.1, scikit-learn 1.9.1, and Streamlit 1.51 and 1.67.

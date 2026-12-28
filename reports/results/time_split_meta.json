@@ -1,0 +1,34 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "n_train": 7605,
+  "n_test": 4725,
+  "train_purchase_rate": 0.12255095332018409,
+  "test_purchase_rate": 0.20656084656084656,
+  "overall_purchase_rate": 0.15474452554744525,
+  "time_split_auc_95ci": {
+    "Majority baseline": [
+      0.5,
+      0.5
+    ],
+    "Logistic regression": [
+      0.7013328605436947,
+      0.7332455699708585
+    ],
+    "Random forest": [
+      0.6882832025837756,
+      0.7201966234700865
+    ]
+  },
+  "scikit_learn": "1.9.1"
+}
