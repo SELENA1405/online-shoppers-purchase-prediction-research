@@ -1,0 +1,27 @@
+with_month,config,model,train_auc,cv_auc,forward_auc,random_split_auc,later_months_auc,gap,drop,chosen_by_cv,chosen_by_forward
+False,"Forest, depth 3",Random forest,0.77022,0.75072,0.57666,0.74151,0.71866,0.01950,0.02285,False,False
+False,"Forest, depth 5",Random forest,0.80805,0.76054,0.59251,0.75109,0.72068,0.04751,0.03041,False,False
+False,"Forest, leaf 10",Random forest,0.91398,0.76971,0.60389,0.76063,0.70722,0.14426,0.05341,True,False
+False,"Forest, leaf 10, 30% features",Random forest,0.95609,0.76457,0.61203,0.76033,0.69824,0.19152,0.06209,False,False
+False,"Forest, leaf 100",Random forest,0.78120,0.75450,0.58739,0.74945,0.71991,0.02671,0.02954,False,False
+False,"Forest, leaf 3",Random forest,0.99407,0.76670,0.61259,0.76063,0.69802,0.22737,0.06262,False,False
+False,"Forest, leaf 3, 30% features",Random forest,0.99932,0.76171,0.61394,0.75777,0.68912,0.23760,0.06865,False,True
+False,"Forest, leaf 30",Random forest,0.83020,0.76550,0.59879,0.75619,0.71377,0.06470,0.04242,False,False
+False,"Logistic, C=0.001",Logistic regression,0.72490,0.72067,0.53635,0.72973,0.72223,0.00423,0.00750,False,False
+False,"Logistic, C=0.01",Logistic regression,0.74686,0.73811,0.58764,0.74195,0.71992,0.00875,0.02204,True,False
+False,"Logistic, C=0.1",Logistic regression,0.75232,0.73787,0.60092,0.74200,0.71275,0.01444,0.02925,False,False
+False,"Logistic, C=1",Logistic regression,0.75366,0.73607,0.60411,0.74043,0.71018,0.01759,0.03024,False,True
+False,"Logistic, C=10",Logistic regression,0.75396,0.73488,0.60179,0.73950,0.70992,0.01908,0.02958,False,False
+True,"Forest, depth 3",Random forest,0.77424,0.75275,0.57854,0.75543,0.71801,0.02148,0.03742,False,False
+True,"Forest, depth 5",Random forest,0.81574,0.76569,0.59341,0.76650,0.71983,0.05005,0.04667,False,False
+True,"Forest, leaf 10",Random forest,0.92735,0.78199,0.61354,0.78002,0.70353,0.14536,0.07649,True,False
+True,"Forest, leaf 10, 30% features",Random forest,0.96327,0.78110,0.61483,0.78014,0.69192,0.18217,0.08822,False,False
+True,"Forest, leaf 100",Random forest,0.78660,0.75793,0.58901,0.76427,0.71922,0.02866,0.04505,False,False
+True,"Forest, leaf 3",Random forest,0.99688,0.78103,0.61280,0.78103,0.69521,0.21585,0.08581,False,False
+True,"Forest, leaf 3, 30% features",Random forest,0.99966,0.77789,0.61844,0.77766,0.68424,0.22177,0.09342,False,True
+True,"Forest, leaf 30",Random forest,0.84068,0.77468,0.60209,0.77376,0.71178,0.06599,0.06198,False,False
+True,"Logistic, C=0.001",Logistic regression,0.72913,0.72463,0.53660,0.73962,0.72238,0.00450,0.01724,False,False
+True,"Logistic, C=0.01",Logistic regression,0.75476,0.74506,0.59099,0.75638,0.72147,0.00971,0.03491,False,False
+True,"Logistic, C=0.1",Logistic regression,0.76178,0.74655,0.60735,0.75732,0.71695,0.01523,0.04037,True,False
+True,"Logistic, C=1",Logistic regression,0.76335,0.74498,0.61116,0.75612,0.71435,0.01837,0.04177,False,True
+True,"Logistic, C=10",Logistic regression,0.76362,0.74398,0.60967,0.75530,0.71273,0.01964,0.04257,False,False

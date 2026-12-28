@@ -48,7 +48,21 @@ Test set: 2,466 unseen sessions, 382 of them buyers. All models were trained **w
 - November and December are not simply harder: models from the random splits still reach 0.760 (random forest) and 0.748 (logistic regression) on those months.
 - Part of the drop comes from the `Month` feature, because November and December never appear in the training data. Without `Month`, the drop is smaller (0.054 and 0.023) but still there.
 
-**Limitations:** this is one shop, one year and one time split. The later months are also the holiday season, so "later" and "holiday" cannot be separated.
+### Follow-up: is the forest overfitting?
+
+**Partly.** I tested this in three ways, training and tuning on earlier months only:
+
+| Model (ROC-AUC) | Training | Validation | Random splits | Nov–Dec | Drop |
+|---|---|---|---|---|---|
+| Forest, min. 3 sessions per leaf | 0.997 | 0.781 | 0.781 | 0.695 | 0.086 |
+| Forest, max. depth 5 | 0.816 | 0.766 | 0.766 | 0.720 | 0.047 |
+| Logistic regression (C = 0.1) | 0.762 | 0.747 | 0.757 | 0.717 | 0.040 |
+
+- **Simpler forests hold up better.** Limiting the depth brings the forest level with logistic regression on November–December.
+- **It is not ordinary overfitting.** Flexible forests still validate better inside February–October, so the earlier months would not have pointed to the simpler one. The extra detail stops working when behaviour shifts.
+- **Logistic regression is not better in general.** When each month from June to December is predicted from the months before it, the forest scores higher in 5 of 7. With November in the training data, it wins December (0.764 vs 0.730).
+
+**Limitations:** this is one shop, one year and one time split. The later months are also the holiday season, so "later" and "holiday" cannot be separated. June to October have only 29–115 buyers each, so single-month results are uncertain. Several forest settings were compared on November–December, so the simple forest would need testing on new data.
 
 These scores differ slightly from the key results above, which use an 80/20 split and untuned models.
 
@@ -57,9 +71,10 @@ These scores differ slightly from the key results above, which use an 80/20 spli
 ```bash
 python -m src.time_split_experiment           # full run, about 10 minutes on a 10-core laptop
 python -m src.time_split_experiment --check   # about 1 minute: reruns one seed and compares it with the saved results
+python -m src.overfitting_check                # follow-up tests, uses 2 processes by default
 ```
 
-The full run writes `reports/results/time_split_runs.csv` and `time_split_meta.json`. The app's **Research** page only reads these files.
+The results are saved in `reports/results/`. The app's **Research** page only reads these files.
 
 ## Data
 
@@ -117,7 +132,8 @@ The app is a multi-page companion to the notebook, with the same models and resu
 ├── reports/results/                        # saved results of the research experiment
 ├── src/
 │   ├── shoppers.py                         # helper functions + early model comparison script
-│   └── time_split_experiment.py            # research experiment: time split vs random splits
+│   ├── time_split_experiment.py            # research experiment: time split vs random splits
+│   └── overfitting_check.py                # follow-up: is the random forest overfitting?
 ├── streamlit_app.py                        # Streamlit entry point (page navigation)
 ├── app_pages/                              # one file per app page + common.py (data, models, charts)
 ├── .streamlit/config.toml                  # app theme
